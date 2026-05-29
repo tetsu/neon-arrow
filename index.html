@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Arrow Escape</title>
+  <meta name="description" content="A futuristic neon arrow puzzle game. Escape the grid by clicking arrows in the correct sequence.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Futuristic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Starfield background overlay -->
+  <div class="background-glow"></div>
+  <div class="starfield" id="starfield"></div>
+
+  <div class="app-container">
+    <!-- Screen: Main Menu -->
+    <section id="screen-menu" class="screen active">
+      <div class="menu-content">
+        <h1 class="game-title">
+          <span class="neon-pink">NEON</span>
+          <span class="neon-cyan">ARROW</span>
+          <span class="neon-yellow">ESCAPE</span>
+        </h1>
+        <p class="game-tagline">Solve the neon puzzle by escaping all arrows</p>
+        
+        <div class="menu-buttons">
+          <button id="btn-campaign" class="btn btn-primary btn-glow-pink">Campaign Mode</button>
+          <button id="btn-infinite" class="btn btn-secondary btn-glow-cyan">Infinite Mode</button>
+          <button id="btn-how-to" class="btn btn-tertiary">How to Play</button>
+        </div>
+
+        <div class="menu-footer">
+          <p>Created with Pure Web Synth & Particles</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen: Level Selection -->
+    <section id="screen-levels" class="screen">
+      <header class="screen-header">
+        <button id="btn-levels-back" class="btn-icon">&larr; Back</button>
+        <h2 class="section-title neon-cyan">Select Level</h2>
+        <div style="width: 60px;"></div> <!-- Spacer -->
+      </header>
+      <div class="levels-container" id="levels-grid">
+        <!-- JS will populate levels here -->
+      </div>
+    </section>
+
+    <!-- Screen: Gameplay -->
+    <section id="screen-game" class="screen">
+      <header class="game-hud">
+        <div class="hud-left">
+          <button id="btn-game-back" class="btn-icon btn-hud">&larr; Quit</button>
+        </div>
+        <div class="hud-center">
+          <div class="hud-label" id="hud-level-name">Campaign Level 1</div>
+          <div class="hud-stats">
+            <div class="stat-box">
+              <span class="label">Moves</span>
+              <span class="value" id="hud-moves">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="label">Time</span>
+              <span class="value" id="hud-time">00:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-theme-toggle" class="btn-icon btn-hud" aria-label="Toggle Theme">🌓</button>
+          <button id="btn-audio-toggle" class="btn-icon btn-hud" aria-label="Toggle Sound">🔊</button>
+          <button id="btn-game-hint" class="btn-icon btn-hud" aria-label="Get Hint">💡</button>
+          <button id="btn-game-restart" class="btn-icon btn-hud" aria-label="Restart Level">⟳</button>
+        </div>
+      </header>
+
+      <div class="canvas-container">
+        <!-- Canvas for the game grid and rendering arrows/particles -->
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <!-- Footer Help Hints -->
+      <footer class="game-tips">
+        <p id="tip-text">Arrows move in the direction they point. Click to escape!</p>
+      </footer>
+    </section>
+
+    <!-- Screen Overlay: How to Play -->
+    <div id="modal-how-to" class="modal">
+      <div class="modal-content glassmorphism">
+        <h3 class="neon-yellow">How To Play</h3>
+        <hr class="neon-line-yellow">
+        <ul>
+          <li><span class="highlight">Goal:</span> Clear all neon arrows from the grid board to escape.</li>
+          <li><span class="highlight">Move:</span> Click or tap an arrow. It will slide forward in the direction it points.</li>
+          <li><span class="highlight">Collisions:</span> If an arrow collides with another arrow or block, it bounces back. Think carefully about the order of moves!</li>
+          <li><span class="highlight">Clean Exit:</span> An arrow can only fly off the grid if its path to the boundary is completely clear.</li>
+        </ul>
+        <button id="btn-close-how-to" class="btn btn-primary btn-glow-yellow">Got It</button>
+      </div>
+    </div>
+
+    <!-- Screen Overlay: Level Completed -->
+    <div id="modal-victory" class="modal">
+      <div class="modal-content glassmorphism">
+        <h2 class="victory-title neon-green">LEVEL CLEARED!</h2>
+        <hr class="neon-line-green">
+        <div class="victory-stats">
+          <div class="victory-stat-row">
+            <span>Level:</span>
+            <span id="victory-level" class="neon-cyan">Campaign 1</span>
+          </div>
+          <div class="victory-stat-row">
+            <span>Moves:</span>
+            <span id="victory-moves" class="neon-yellow">12</span>
+          </div>
+          <div class="victory-stat-row">
+            <span>Par Moves:</span>
+            <span id="victory-par" class="neon-white">10</span>
+          </div>
+          <div class="victory-stat-row">
+            <span>Time Taken:</span>
+            <span id="victory-time" class="neon-pink">0:25</span>
+          </div>
+        </div>
+
+        <div class="star-rating" id="victory-stars">
+          <span class="star font-glow">&#9733;</span>
+          <span class="star font-glow">&#9733;</span>
+          <span class="star font-glow">&#9733;</span>
+        </div>
+
+        <div class="victory-buttons">
+          <button id="btn-victory-menu" class="btn btn-secondary">Menu</button>
+          <button id="btn-victory-next" class="btn btn-primary btn-glow-green">Next Level</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen Overlay: Infinite Mode Selection / Config -->
+    <div id="modal-infinite-setup" class="modal">
+      <div class="modal-content glassmorphism">
+        <h3 class="neon-cyan">Infinite Setup</h3>
+        <hr class="neon-line-cyan">
+        <p>Choose grid dimensions for a procedurally generated, 100% solvable puzzle.</p>
+        
+        <div class="grid-selector-group">
+          <button class="btn-grid-size selected" data-size="3">3 &times; 3 <span class="difficulty easy">Easy</span></button>
+          <button class="btn-grid-size" data-size="4">4 &times; 4 <span class="difficulty medium">Medium</span></button>
+          <button class="btn-grid-size" data-size="5">5 &times; 5 <span class="difficulty hard">Hard</span></button>
+          <button class="btn-grid-size" data-size="6">6 &times; 6 <span class="difficulty master">Master</span></button>
+        </div>
+
+        <div class="victory-buttons">
+          <button id="btn-infinite-cancel" class="btn btn-secondary">Back</button>
+          <button id="btn-infinite-start" class="btn btn-primary btn-glow-cyan">Generate Level</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import JS script files -->
+  <script src="js/audio.js"></script>
+  <script src="js/level_generator.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
